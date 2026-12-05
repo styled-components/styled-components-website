@@ -1,10 +1,40 @@
 ## Vite
 
-[Vite](https://vite.dev/) is the recommended build tool for new React projects. styled-components works with Vite out of the box, but adding a compiler plugin enables server-side rendering support, better debugging with component display names, and CSS minification.
+[Vite](https://vite.dev/) is the recommended build tool for new React projects. styled-components works with Vite out of the box. A compiler transform can add stable component IDs for server and client rendering, readable display names, and CSS minification.
 
-### With SWC (recommended)
+### With Oxc (Vite 8)
 
-The fastest setup uses the SWC-based React plugin with the styled-components SWC plugin:
+For projects using Vite 8 and `@vitejs/plugin-react` 6, use the built-in Oxc transform. You don't need a separate styled-components plugin.
+
+```bash
+npm install --save-dev @vitejs/plugin-react@6
+```
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  oxc: {
+    plugins: {
+      styledComponents: {
+        displayName: true,
+        ssr: true,
+      },
+    },
+  },
+});
+```
+
+If you rely on the `css` prop transform or custom `topLevelImportPaths`, keep your existing SWC or Babel setup. See [Oxc's styled-components options](https://oxc.rs/docs/guide/usage/transformer/plugins.html#styled-components) for current support.
+
+<a id="with-swc-recommended" />
+
+### With SWC
+
+For older Vite projects or projects that need an SWC plugin, use the SWC-based React plugin with the styled-components SWC plugin:
 
 ```
 npm install --save-dev @vitejs/plugin-react-swc @swc/plugin-styled-components
@@ -61,7 +91,7 @@ export default defineConfig({
 });
 ```
 
-> `@vitejs/plugin-react` v6+ (Vite 8) removed Babel as a built-in dependency. If you are on v6+, use the SWC approach above or add `@rolldown/plugin-babel` separately.
+> `@vitejs/plugin-react` 6 removed built-in Babel configuration. For Vite 8 with React plugin 6, use Oxc or SWC as shown above, or add `@rolldown/plugin-babel` separately.
 
 ### SSR with Vite
 

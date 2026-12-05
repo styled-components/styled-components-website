@@ -411,9 +411,11 @@ npm install styled-components
 
 Next.js: add `compiler: { styledComponents: true }` to next.config.js. That's it. RSC works out of the box in v6.3+.
 
-Vite: `react({ babel: { plugins: ['babel-plugin-styled-components'] } })`. Or with SWC (faster): `react({ plugins: [['@swc/plugin-styled-components', { displayName: true, ssr: true }]] })` via `@vitejs/plugin-react-swc`.
+With Vite 8 and `@vitejs/plugin-react` 6, set `oxc.plugins.styledComponents` to `{ displayName: true, ssr: true }` in `vite.config.ts`. Oxc does not implement the `css` prop transform or custom `topLevelImportPaths`.
 
-The SWC/Babel plugin provides deterministic class IDs (better debugging, smaller output). Optional for RSC but still recommended.
+With `@vitejs/plugin-react` 5 or earlier, the built-in Babel configuration is `react({ babel: { plugins: ['babel-plugin-styled-components'] } })`. With `@vitejs/plugin-react-swc`, use `react({ plugins: [['@swc/plugin-styled-components', { displayName: true, ssr: true }]] })`.
+
+The Oxc, SWC, and Babel transforms can add deterministic component IDs and readable display names. A transform is optional for RSC.
 
 ## Quick reference (v6.7 stable)
 
